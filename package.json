@@ -1,0 +1,22 @@
+{
+  "name": "markaz-mentari-ilmu-cairo-app",
+  "version": "2.0.0",
+  "description": "Sistem Informasi Mutabaah, Bimbel, & Hafalan Santri - Markaz Mentari Ilmu Cairo (Mesir)",
+  "author": "Markaz Mentari Ilmu Cairo (Muhammad Nasywan Aulia Ilmi, Ust. Saihek, S.H., Lc., & Usth. Nur Khamidah, S.Pt.)",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 3000",
+    "serve": "npx serve .",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "mutabaah",
+    "tahfizh",
+    "bimbel-santri",
+    "markaz-mentari-ilmu",
+    "cairo",
+    "al-azhar",
+    "islamic-dashboard",
+    "vercel"
+  ]
+}

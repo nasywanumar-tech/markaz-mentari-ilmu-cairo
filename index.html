@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi Mutabaah, Bimbel, &amp; Hafalan Santri - Markaz Mentari Ilmu Cairo</title>
+
+  <!-- Meta tags for PWA & SEO -->
+  <meta name="description"
+    content="Sistem Informasi Terpadu 22 Poin Mutabaah Yaumiyyah, Sanksi HP, Presensi Bimbel Maddah &amp; Mustawa, Audit Log, dan Rekapitulasi Tahfizh 30 Juz Santri Markaz Mentari Ilmu Cairo (Mesir)">
+  <meta name="theme-color" content="#163b2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Favicon & Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6.5.1 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Tailwind CSS 3.4.16 (Pinned) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              arabic: ['Amiri', 'serif']
+            },
+            colors: {
+              mentari: {
+                green: '#163b2f',
+                greenDark: '#0f271f',
+                greenLight: '#e8f5ed',
+                greenMuted: '#235745',
+                orange: '#ff5e14',
+                orangeHover: '#ea4e07',
+                orangeLight: '#fff2eb',
+                orangeBorder: '#ffd0b8'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Chart.js 4.4.3 & Canvas Confetti 1.9.3 (Pinned) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="h-full flex flex-col antialiased selection:bg-[#ff5e14] selection:text-white bg-slate-50 text-slate-800">
+
+  <noscript>
+    <div class="p-4 bg-red-600 text-white text-center text-sm font-bold">
+      JavaScript diperlukan untuk menjalankan Sistem Informasi Markaz Mentari Ilmu Cairo. Silakan aktifkan JavaScript
+      pada browser Anda.
+    </div>
+  </noscript>
+
+  <!-- =========================================================================
+       1. DEDICATED LOGIN SCREEN (Tampil di Awal Sebelum Masuk ke Aplikasi)
+       ========================================================================= -->
+  <div id="loginScreen"
+    class="min-h-screen bg-gradient-to-br from-[#0f271f] via-[#163b2f] to-[#122e24] flex flex-col justify-between p-4 sm:p-6 md:p-10 relative overflow-y-auto">
+    <!-- Background Islamic Watermark & Ambient Blur -->
+    <div class="absolute -right-20 -top-20 w-96 h-96 bg-[#ff5e14]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-[#235745]/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div
+      class="absolute right-10 bottom-6 text-white/5 text-7xl lg:text-8xl font-arabic pointer-events-none select-none hidden lg:block">
+      مَرْكَزُ مَنَارَاتِ العِلْمِ - القَاهِرَة
+    </div>
+
+    <!-- Login Top Header -->
+    <header
+      class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between pb-6 border-b border-white/10">
+      <div class="flex items-center gap-3.5">
+        <div
+          class="w-12 h-12 rounded-2xl bg-[#163b2f] text-white flex items-center justify-center shadow-lg border border-white/20 shrink-0">
+          <svg class="w-7 h-7 text-[#ff5e14]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 4.8 5.3.8-3.8 3.8.9 5.3L12 16.2 7.2 18.7l.9-5.3-3.8-3.8 5.3-.8L12 2z" opacity="0.3" />
+            <circle cx="12" cy="12" r="3.5" fill="#ffffff" />
+            <path
+              d="M12 1L14.5 5.5L19.5 4.5L18.5 9.5L23 12L18.5 14.5L19.5 19.5L14.5 18.5L12 23L9.5 18.5L4.5 19.5L5.5 14.5L1 12L5.5 9.5L4.5 4.5L9.5 5.5L12 1Z"
+              stroke="#ffffff" stroke-width="1.2" fill="none" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="dynamic-inst-name text-white font-extrabold text-base md:text-lg leading-tight tracking-tight">
+            Markaz Mentari Ilmu Cairo</h1>
+          <p class="dynamic-inst-address text-slate-300 text-xs font-semibold">Hay Sabi &amp; Hay Asyir, Nasr City,
+            Cairo - Republik Arab Mesir</p>
+        </div>
+      </div>
+
+      <!-- Live Cairo CLT Clock -->
+      <div
+        class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-xs font-semibold">
+        <i class="far fa-clock text-[#ff5e14]"></i>
+        <span id="loginCairoClock">Waktu Cairo (CLT)</span>
+      </div>
+    </header>
+
+    <!-- Main Login Cards Wrapper -->
+    <main id="loginMainGrid" class="relative z-10 max-w-md w-full mx-auto my-8 grid grid-cols-1 gap-8 items-center">
+
+      <!-- Branding & Form Login -->
+      <div id="loginCardWrapper"
+        class="w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 flex flex-col justify-between">
+        <div>
+          <!-- Tagline Pill -->
+          <div
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f5ed] border border-[#b7dfc8] text-xs font-bold text-[#163b2f] mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#c084fc]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#ff5e14]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+            <span class="dynamic-tagline">#GrowingMinds with Islamic Value</span>
+          </div>
+
+          <h2 class="text-2xl font-black text-[#163b2f] tracking-tight">Masuk ke Portal Markaz</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Sistem Informasi Mutabaah 22 Poin, Bimbel Maddah &amp; Mustawa, dan Rekapitulasi Tahfizh 30 Juz
+          </p>
+
+          <!-- Error Alert Container -->
+          <div id="loginErrorBox"
+            class="hidden mt-4 p-3 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold flex items-center gap-2">
+            <i class="fas fa-exclamation-circle text-red-600 text-base shrink-0"></i>
+            <span id="loginErrorMessage" class="flex-1"></span>
+          </div>
+
+          <!-- Formal Login Form -->
+          <form id="loginForm" onsubmit="window.app.handleLogin(event)" class="mt-5 space-y-4 text-xs"
+            autocomplete="on">
+            <div>
+              <label for="loginIdentifier" class="block font-bold text-slate-700 mb-1">
+                Username / NIS / NIP *
+              </label>
+              <div class="relative">
+                <i class="fas fa-user absolute left-3.5 top-3 text-slate-400"></i>
+                <input type="text" id="loginIdentifier" name="username" required autocomplete="username"
+                  placeholder="Masukkan Username atau NIS/NIP..."
+                  class="w-full pl-9 pr-3 py-2.5 rounded-full border border-slate-300 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-[#ff5e14] transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label for="loginPassword" class="block font-bold text-slate-700 mb-1">
+                Password *
+              </label>
+              <div class="relative">
+                <i class="fas fa-lock absolute left-3.5 top-3 text-slate-400"></i>
+                <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
+                  placeholder="Masukkan Password akun..."
+                  class="w-full pl-9 pr-10 py-2.5 rounded-full border border-slate-300 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-[#ff5e14] transition-all">
+                <button type="button" onclick="window.app.togglePasswordVisibility()"
+                  aria-label="Tampilkan atau sembunyikan password"
+                  class="absolute right-3.5 top-2.5 text-slate-400 hover:text-slate-600">
+                  <i id="togglePassIcon" class="far fa-eye"></i>
+                </button>
+              </div>
+              <!-- Demo-only Password Hint (Disembunyikan di Mode Production) -->
+              <p id="demoPasswordHint" class="hidden text-[10px] text-slate-400 mt-1 pl-1">
+                Mode Demo aktif — password default uji coba: <span class="font-bold text-[#ff5e14]">123</span>
+              </p>
+            </div>
+
+            <button type="submit"
+              class="w-full btn-mentari-orange py-3 text-xs font-bold rounded-full shadow-lg flex items-center justify-center gap-2 mt-2">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>Masuk ke Sistem</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
+          Proteksi Strict Single Super Admin (RBAC &amp; Audit Log)
+        </div>
+      </div>
+
+      <!-- Right Column: Quick Demo Login Options (Otomatis disembunyikan saat APP_ENV === 'production') -->
+      <div id="demoLoginPanel"
+        class="hidden lg:col-span-7 bg-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/20 text-white">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#ff5e14] text-white text-[10px] font-bold uppercase tracking-wider">
+              Mode Simulasi &amp; Uji Coba
+            </span>
+            <h3 class="text-lg md:text-xl font-extrabold text-white mt-1">Pilih Akun Demo (1-Click Login)</h3>
+          </div>
+          <span class="text-xs text-slate-300 hidden sm:block">Strict Single Admin Mode</span>
+        </div>
+
+        <div class="space-y-4 text-xs">
+
+          <!-- Role 1: SATU-SATUNYA SUPER ADMIN -->
+          <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <i class="fas fa-shield-alt text-[#ff5e14]"></i> 1. Single Super Admin (Akses Kontrol Penuh):
+              </span>
+              <span class="text-[10px] text-emerald-300 font-semibold">Full CRUD + Audit Log</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" onclick="window.app.quickLoginPreset('nasywan')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs">Muhammad Nasywan Aulia Ilmi</div>
+                <div class="text-[10px] text-slate-300 opacity-90">Satu-satunya Super Admin &amp; Musyrif Utama Markaz
+                  Mentari Ilmu Cairo</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Role 2: Dewan Pengajar & Pembina Tahfizh -->
+          <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <i class="fas fa-chalkboard-teacher text-sky-400"></i> 2. Dewan Pengajar Bimbel &amp; Pembina Tahfizh:
+              </span>
+              <span class="text-[10px] text-sky-200 font-semibold">Presensi &amp; Tahfizh</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="window.app.quickLoginPreset('azhari')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Ust. Azhari Novrizal Pane, Lc</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Fiqih &amp; Nahwu (Tsanawy 3)</div>
+              </button>
+              <button type="button" onclick="window.app.quickLoginPreset('nurkhamidah')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Usth. Nur Khamidah, S.Pt.</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Pembina Putri &amp; Penguji Tahfizh</div>
+              </button>
+              <button type="button" onclick="window.app.quickLoginPreset('saihek')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Ust. Saihek, S.H., Lc.</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Penguji Tahfizh &amp; Pembina</div>
+              </button>
+              <button type="button" onclick="window.app.quickLoginPreset('ibrahim')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Syaikh Ibrahim</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Al-Qur'an (Kullu Tullab)</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Role 3: Santri Markaz Cairo -->
+          <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <i class="fas fa-user-graduate text-amber-400"></i> 3. Santri Markaz (Laporan Pribadi &amp; Mutabaah):
+              </span>
+              <span class="text-[10px] text-amber-300 font-semibold">Cek Sanksi HP &amp; 30 Juz</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
+              <button type="button" onclick="window.app.quickLoginPreset('dhiwa')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Dhiwa Aisyah</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Tsanawy 2 &bull; Markaz Putri</div>
+              </button>
+              <button type="button" onclick="window.app.quickLoginPreset('haikal')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-[#ff5e14]/50 text-left transition-all">
+                <div class="font-extrabold text-xs truncate text-[#ffd0b8]">Ahmad Haikal (Baru)</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Tsanawy 2 &bull; Santri Baru</div>
+              </button>
+              <button type="button" onclick="window.app.quickLoginPreset('usamah')"
+                class="p-2.5 rounded-xl bg-white/10 hover:bg-[#ff5e14] hover:text-white border border-white/15 text-left transition-all">
+                <div class="font-extrabold text-xs truncate">Usamah Ayyash</div>
+                <div class="text-[10px] text-slate-300 opacity-90 truncate">Tsanawy 3 &bull; 22 Juz</div>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex items-center gap-2">
+              <label for="loginAllSantriSelect" class="text-[11px] font-semibold text-slate-300 shrink-0">Atau pilih
+                dari seluruh santri:</label>
+              <select id="loginAllSantriSelect" onchange="window.app.quickLoginPreset(null, this.value)"
+                class="flex-1 bg-[#163b2f] text-white border border-white/20 rounded-full px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#ff5e14] cursor-pointer">
+                <option value="">-- Pilih Nama Santri --</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Login Footer -->
+    <footer
+      class="relative z-10 max-w-6xl w-full mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+      <p>&copy; 2026 <span class="dynamic-inst-name">Markaz Mentari Ilmu Cairo</span> (Mesir). Terintegrasi dengan
+        Sekolah Islam Terpadu Mentari Ilmu.</p>
+      <div class="flex items-center gap-4">
+        <span class="dynamic-inst-address">Hay Sabi &amp; Hay Asyir, Nasr City, Cairo</span>
+        <span>Zona Waktu: Africa/Cairo (CLT)</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- =========================================================================
+       2. MAIN APP SHELL (Ditampilkan Setelah Pengguna Berhasil Login)
+       ========================================================================= -->
+  <div id="appShell" class="h-full flex-col flex-1 overflow-hidden hidden">
+
+    <!-- Top Status & Quick Testing Bar -->
+    <header id="roleSwitcherBar"
+      class="no-print bg-[#0f271f] text-slate-300 text-xs border-b border-[#1b4334] z-30 sticky top-0">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span
+            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#ff5e14]/20 text-[#ff5e14] font-bold text-[10px]">
+            <i class="fas fa-user-shield"></i>
+          </span>
+          <span class="font-semibold text-white">Akun Aktif:</span>
+          <span
+            class="auth-user-name font-bold text-white bg-white/10 px-2 py-0.5 rounded-full text-[11px]">Memuat...</span>
+          <span class="auth-user-role text-[10px] text-[#ff5e14] font-bold ml-1"></span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Quick switch buttons (Otomatis disembunyikan & dihapus saat APP_ENV === 'production') -->
+          <div id="quickRoleSwitcherGroup" class="hidden items-center gap-1.5">
+            <span class="text-[10px] text-slate-400">Ganti Cepat:</span>
+            <button type="button" onclick="window.auth.switchRole('admin')"
+              title="Login sebagai Super Admin Muhammad Nasywan Aulia Ilmi"
+              class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#163b2f] text-slate-200 hover:bg-[#ff5e14] hover:text-white border border-[#235745]">
+              Super Admin
+            </button>
+            <button type="button" onclick="window.auth.switchRole('pengajar')"
+              title="Login sebagai Pengajar Ust. Azhari"
+              class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#163b2f] text-slate-200 hover:bg-[#ff5e14] hover:text-white border border-[#235745]">
+              Pengajar
+            </button>
+            <button type="button" onclick="window.auth.switchRole('santri')" title="Login sebagai Santri Dhiwa"
+              class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#163b2f] text-slate-200 hover:bg-[#ff5e14] hover:text-white border border-[#235745]">
+              Santri
+            </button>
+          </div>
+
+          <button id="resetDemoBtn" type="button" onclick="window.app.resetDemoData()" title="Reset Data Demo"
+            class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+            <i class="fas fa-redo-alt mr-1"></i> Reset Demo
+          </button>
+
+          <!-- Prominent Logout Button in Topbar -->
+          <button type="button" onclick="window.app.handleLogout()"
+            class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 flex items-center gap-1.5 transition-all">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar / Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN APPLICATION WRAPPER: SIDEBAR + CONTENT AREA -->
+    <div class="flex-1 flex overflow-hidden min-h-0 min-w-0">
+
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebarBackdrop" onclick="window.app.toggleMobileSidebar()"
+        class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden transition-opacity"></div>
+
+      <!-- SIDEBAR NAVIGATION -->
+      <aside id="sidebar"
+        class="fixed md:static inset-y-0 left-0 z-50 md:z-auto w-64 md:w-72 bg-white border-r border-slate-200/80 flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+
+        <!-- Top Branding -->
+        <div class="p-5 border-b border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+            <div
+              class="w-11 h-11 rounded-2xl bg-[#163b2f] text-white flex items-center justify-center shadow-md relative overflow-hidden shrink-0">
+              <svg class="w-7 h-7 text-[#ff5e14]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.4 4.8 5.3.8-3.8 3.8.9 5.3L12 16.2 7.2 18.7l.9-5.3-3.8-3.8 5.3-.8L12 2z"
+                  opacity="0.3" />
+                <circle cx="12" cy="12" r="3.5" fill="#ffffff" />
+                <path
+                  d="M12 1L14.5 5.5L19.5 4.5L18.5 9.5L23 12L18.5 14.5L19.5 19.5L14.5 18.5L12 23L9.5 18.5L4.5 19.5L5.5 14.5L1 12L5.5 9.5L4.5 4.5L9.5 5.5L12 1Z"
+                  stroke="#ffffff" stroke-width="1.2" fill="none" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-[#163b2f] text-sm tracking-tight leading-tight">Mentari Ilmu</h2>
+              <p class="text-[10px] text-slate-500 font-semibold tracking-wide">Integrated Islamic School</p>
+              <div class="inline-flex items-center gap-1 mt-0.5 text-[9px] font-bold text-[#ff5e14]">
+                <span class="dynamic-inst-name">Markaz Mentari Ilmu Cairo</span>
+              </div>
+            </div>
+            </div>
+            <button type="button" onclick="window.app.closeMobileSidebar()" aria-label="Tutup menu navigasi"
+              class="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0">
+              <i class="fas fa-times text-base"></i>
+            </button>
+          </div>
+
+          <!-- Mentari Ilmu Brand Tagline Pill -->
+          <div
+            class="mt-3 py-1 px-2.5 rounded-full bg-[#e8f5ed] border border-[#b7dfc8] flex items-center justify-between">
+            <div class="flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-[#c084fc]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#ff5e14]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+            </div>
+            <span class="dynamic-tagline text-[9px] font-bold text-[#163b2f] tracking-tight">#GrowingMinds with Islamic
+              Value</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" aria-label="Menu Utama">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            Menu Utama
+          </div>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('dashboard')" data-route="dashboard"
+            class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <i class="fas fa-home-alt text-base w-5 text-center text-slate-400"></i>
+            <span>Dashboard &amp; Rekap</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('mutabaah')" data-route="mutabaah"
+            class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-clipboard-check text-base w-5 text-center text-slate-400"></i>
+              <span>Mutabaah Ibadah</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8f5ed] text-[#163b2f]">22 Poin</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('bimbel')" data-route="bimbel"
+            class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-chalkboard-teacher text-base w-5 text-center text-slate-400"></i>
+              <span>Bimbel &amp; Kajian</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff2eb] text-[#ff5e14]">Al-Azhar</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('tahfizh')" data-route="tahfizh"
+            class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-quran text-base w-5 text-center text-slate-400"></i>
+              <span>Hafalan Al-Qur'an</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8f5ed] text-[#163b2f]">30 Juz</span>
+          </a>
+
+          <div class="nav-staff-section px-3 pt-5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            Data &amp; Akademik Markaz
+          </div>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('santri')" data-route="santri"
+            class="nav-staff-only nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <i class="fas fa-users text-base w-5 text-center text-slate-400"></i>
+            <span>Data Santri Cairo</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('jadwal')" data-route="jadwal"
+            class="nav-staff-only nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <i class="fas fa-calendar-alt text-base w-5 text-center text-slate-400"></i>
+            <span>Jadwal &amp; Pengajar (CLT)</span>
+          </a>
+
+          <div class="nav-admin-section px-3 pt-5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            Kontrol Super Admin
+          </div>
+
+          <a href="javascript:void(0)" onclick="window.app.navigateTo('audit')" data-route="audit"
+            class="nav-admin-only nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-[#163b2f] hover:bg-slate-50 transition-all">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-shield-alt text-base w-5 text-center text-[#ff5e14]"></i>
+              <span>Audit Log &amp; Reset</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#163b2f] text-white">Log</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar User Profile Footer with Logout -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+          <div
+            class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+              <div
+                class="auth-user-avatar w-9 h-9 rounded-full bg-[#163b2f] text-white font-bold text-xs flex items-center justify-center shrink-0 border-2 border-[#ff5e14]">
+                MN
+              </div>
+              <div class="overflow-hidden">
+                <h4 class="auth-user-name font-bold text-xs text-slate-900 truncate">Nama User</h4>
+                <p class="auth-user-role text-[10px] text-[#ff5e14] font-bold truncate">Peran</p>
+              </div>
+            </div>
+            <button type="button" onclick="window.app.handleLogout()" title="Keluar dari akun"
+              aria-label="Keluar dari akun" class="p-1.5 text-slate-400 hover:text-rose-600 transition-colors">
+              <i class="fas fa-power-off text-sm"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN BODY CONTENT AREA -->
+      <div class="flex-1 flex flex-col overflow-y-auto min-w-0 min-h-0">
+
+        <!-- Top Header Navbar -->
+        <header id="topbar"
+          class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="window.app.toggleMobileSidebar()" aria-label="Buka menu navigasi"
+              class="md:hidden p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100">
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+            <div>
+              <h2 class="text-sm md:text-base font-extrabold text-[#163b2f] flex items-center gap-2">
+                <span class="dynamic-inst-name">Markaz Mentari Ilmu Cairo</span>
+                <span class="hidden sm:inline-block text-[11px] font-normal text-slate-400">| <span
+                    class="dynamic-inst-address">Hay Sabi &amp; Hay Asyir, Nasr City, Cairo</span></span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div
+              class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e8f5ed] text-[#163b2f] text-xs font-semibold">
+              <i class="far fa-clock text-[#ff5e14]"></i>
+              <span id="appCairoClock">Waktu Cairo (CLT)</span>
+            </div>
+
+            <button type="button" onclick="window.exportUtils.printOfficialReport()" title="Cetak Rekap Resmi Markaz"
+              class="btn-mentari-orange px-4 py-2 text-xs font-bold flex items-center gap-2">
+              <i class="fas fa-print"></i>
+              <span class="hidden md:inline">Cetak Rekap</span>
+            </button>
+
+            <button type="button" onclick="window.app.handleLogout()" title="Keluar / Logout"
+              class="px-3 py-1.5 rounded-full border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs font-bold transition-all flex items-center gap-1.5">
+              <i class="fas fa-sign-out-alt"></i>
+              <span class="hidden md:inline">Keluar</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Dynamic Content Wrapper -->
+        <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto pb-24 md:pb-8">
+          <div id="moduleContent">
+            <!-- Dynamic Module Views injected here -->
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav id="mobileNav"
+      class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 px-3 py-2 flex items-center justify-around shadow-lg"
+      aria-label="Navigasi Mobile">
+      <button type="button" onclick="window.app.navigateTo('dashboard')" data-route="dashboard"
+        class="mobile-nav-btn flex flex-col items-center gap-1 text-[10px] text-[#ff5e14] font-bold">
+        <i class="fas fa-home-alt text-lg"></i>
+        <span>Beranda</span>
+      </button>
+      <button type="button" onclick="window.app.navigateTo('mutabaah')" data-route="mutabaah"
+        class="mobile-nav-btn flex flex-col items-center gap-1 text-[10px] text-slate-400">
+        <i class="fas fa-clipboard-check text-lg"></i>
+        <span>Mutabaah</span>
+      </button>
+      <button type="button" onclick="window.app.navigateTo('bimbel')" data-route="bimbel"
+        class="mobile-nav-btn flex flex-col items-center gap-1 text-[10px] text-slate-400">
+        <i class="fas fa-chalkboard-teacher text-lg"></i>
+        <span>Bimbel</span>
+      </button>
+      <button type="button" onclick="window.app.navigateTo('tahfizh')" data-route="tahfizh"
+        class="mobile-nav-btn flex flex-col items-center gap-1 text-[10px] text-slate-400">
+        <i class="fas fa-quran text-lg"></i>
+        <span>Tahfizh</span>
+      </button>
+      <button type="button" onclick="window.app.toggleMobileSidebar()"
+        class="flex flex-col items-center gap-1 text-[10px] text-slate-400">
+        <i class="fas fa-bars text-lg"></i>
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"
+    class="fixed bottom-16 md:bottom-6 right-4 md:right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-auto"></div>
+
+  <!-- Live Clock Updater Script (Africa/Cairo CLT) -->
+  <script>
+    function updateCairoClock() {
+      var options = {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString('id-ID', options) + ' CLT (Africa/Cairo)';
+
+      var elLogin = document.getElementById('loginCairoClock');
+      if (elLogin) elLogin.textContent = timeStr;
+
+      var elApp = document.getElementById('appCairoClock');
+      if (elApp) elApp.textContent = now.toLocaleTimeString('id-ID', options) + ' CLT';
+    }
+    setInterval(updateCairoClock, 1000);
+    updateCairoClock();
+  </script>
+
+  <!-- Modular Scripts (Relative paths case-consistent, js/config.js loaded first) -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils/export.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/mutabaah.js"></script>
+  <script src="js/modules/bimbel.js"></script>
+  <script src="js/modules/tahfizh.js"></script>
+  <script src="js/modules/santri.js"></script>
+  <script src="js/modules/jadwal.js"></script>
+  <script src="js/modules/audit.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

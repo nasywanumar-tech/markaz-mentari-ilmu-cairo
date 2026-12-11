@@ -1,0 +1,18 @@
+{
+  "name": "Mutabaah & Tahfizh - Markaz Mentari Ilmu Cairo",
+  "short_name": "Markaz Mentari Cairo",
+  "description": "Sistem Informasi Mutabaah Yaumiyah 22 Poin, Bimbel Maddah & Mustawa, dan Tahfizh 30 Juz - Markaz Mentari Ilmu Cairo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#163b2f",
+  "theme_color": "#163b2f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
